@@ -7,7 +7,7 @@
 import React, { useState, useEffect } from 'react';
 import { HeroScene, QuantumComputerScene } from './components/QuantumScene';
 import { HybridWorkflowDiagram, OptimizationLoopDiagram, PerformanceMetricDiagram } from './components/Diagrams';
-import { ArrowDown, Menu, X, BookOpen, Cpu, Zap, Activity } from 'lucide-react';
+import { ArrowDown, Menu, X, Cpu, Zap } from 'lucide-react';
 
 const AuthorCard = ({ name, role, delay }: { name: string, role: string, delay: string }) => {
   return (
@@ -65,7 +65,7 @@ const App: React.FC = () => {
             <a href="#optimization" onClick={scrollToSection('optimization')} className="hover:text-nobel-gold transition-colors cursor-pointer uppercase">Optimization</a>
             <a href="#results" onClick={scrollToSection('results')} className="hover:text-nobel-gold transition-colors cursor-pointer uppercase">Results</a>
             <a 
-              href="https://www.ijfmr.com" 
+              href="https://doi.org/10.36948/ijfmr.2024.v06i06.33629" 
               target="_blank" 
               rel="noopener noreferrer" 
               className="px-5 py-2 bg-stone-900 text-white rounded-full hover:bg-stone-800 transition-colors shadow-sm cursor-pointer"
@@ -87,6 +87,14 @@ const App: React.FC = () => {
             <a href="#algorithms" onClick={scrollToSection('algorithms')} className="hover:text-nobel-gold transition-colors cursor-pointer uppercase">Algorithms</a>
             <a href="#optimization" onClick={scrollToSection('optimization')} className="hover:text-nobel-gold transition-colors cursor-pointer uppercase">Optimization</a>
             <a href="#results" onClick={scrollToSection('results')} className="hover:text-nobel-gold transition-colors cursor-pointer uppercase">Results</a>
+            <a 
+              href="https://doi.org/10.36948/ijfmr.2024.v06i06.33629"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-nobel-gold underline"
+            >
+              View DOI
+            </a>
         </div>
       )}
 
@@ -101,11 +109,11 @@ const App: React.FC = () => {
           <div className="inline-block mb-4 px-3 py-1 border border-nobel-gold text-nobel-gold text-xs tracking-[0.2em] uppercase font-bold rounded-full backdrop-blur-sm bg-white/30">
             IJFMR • Nov-Dec 2024
           </div>
-          <h1 className="font-serif text-5xl md:text-6xl lg:text-8xl font-medium leading-tight md:leading-[1.1] mb-8 text-stone-900 drop-shadow-sm">
+          <h1 className="font-serif text-5xl md:text-6xl lg:text-7xl font-medium leading-tight md:leading-[1.1] mb-8 text-stone-900 drop-shadow-sm">
             Optimizing <br/><span className="italic font-normal text-stone-600 block mt-2">Hybrid Algorithms</span>
           </h1>
           <p className="max-w-3xl mx-auto text-lg md:text-xl text-stone-700 font-light leading-relaxed mb-12">
-            Combining Quantum Machine Learning with Classical Machine Learning to enhance performance, accuracy, and scalability in high-dimensional data processing.
+            Investigating optimization strategies for combining Quantum Machine Learning and Classical Machine Learning to enhance performance and accuracy.
           </p>
           
           <div className="flex justify-center">
@@ -125,15 +133,18 @@ const App: React.FC = () => {
           <div className="container mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-12 gap-12 items-start">
             <div className="md:col-span-4">
               <div className="inline-block mb-3 text-xs font-bold tracking-widest text-stone-500 uppercase">Introduction</div>
-              <h2 className="font-serif text-4xl mb-6 leading-tight text-stone-900">Bridging Two Worlds</h2>
+              <h2 className="font-serif text-4xl mb-6 leading-tight text-stone-900">The Curse of Dimensionality</h2>
               <div className="w-16 h-1 bg-nobel-gold mb-6"></div>
             </div>
             <div className="md:col-span-8 text-lg text-stone-600 leading-relaxed space-y-6">
               <p>
-                <span className="text-5xl float-left mr-3 mt-[-8px] font-serif text-nobel-gold">C</span>lassical machine learning has long been the cornerstone of data analysis, yet it struggles with the scalability demanded by today's high-dimensional data. Pure quantum computing offers exponential speedups but is currently limited by noise, decoherence, and small qubit counts.
+                <span className="text-5xl float-left mr-3 mt-[-8px] font-serif text-nobel-gold">C</span>lassical machine learning algorithms like SVMs and Neural Networks have been the cornerstone of data analysis. However, as data complexity grows, they face the "curse of dimensionality," struggling with scalability and processing time for high-dimensional data.
               </p>
               <p>
-                <strong>Hybrid Algorithms</strong> emerge as the synergistic solution. By leveraging quantum mechanics for complex sub-problems—like feature mapping in high-dimensional spaces—while utilizing classical systems for optimization and data preprocessing, we can overcome the limitations of both paradigms.
+                <strong>Quantum Machine Learning (QML)</strong> offers a paradigm shift using qubits and superposition to perform parallel computations. Yet, current quantum computers (NISQ) face challenges like noise, decoherence, and limited qubit counts.
+              </p>
+              <p>
+                <strong>The Solution:</strong> Hybrid algorithms that synergistically combine the strengths of both. By utilizing quantum circuits for feature mapping in high-dimensional spaces and classical systems for optimization, we can overcome the limitations of both paradigms.
               </p>
             </div>
           </div>
@@ -147,18 +158,18 @@ const App: React.FC = () => {
                         <div className="inline-flex items-center gap-2 px-3 py-1 bg-stone-100 text-stone-600 text-xs font-bold tracking-widest uppercase rounded-full mb-6 border border-stone-200">
                             <Cpu size={14}/> THE ARCHITECTURE
                         </div>
-                        <h2 className="font-serif text-4xl md:text-5xl mb-6 text-stone-900">The Hybrid Workflow</h2>
+                        <h2 className="font-serif text-4xl md:text-5xl mb-6 text-stone-900">Task Allocation</h2>
                         <p className="text-lg text-stone-600 mb-6 leading-relaxed">
-                           Key hybrid models include <strong>Quantum Support Vector Machines (QSVM)</strong> and <strong>Quantum Neural Networks (QNN)</strong>. These systems allocate tasks based on strength: 
+                           Key hybrid models include <strong>Quantum Support Vector Machines (QSVM)</strong>, <strong>Quantum Neural Networks (QNN)</strong>, and the <strong>Variational Quantum Eigensolver (VQE)</strong>. These systems allocate tasks based on strength: 
                         </p>
                         <ul className="space-y-4 text-stone-600 mb-6">
                             <li className="flex gap-3">
                                 <span className="w-6 h-6 rounded-full bg-stone-200 flex items-center justify-center text-xs font-serif font-bold flex-shrink-0">1</span>
-                                <span><strong>Classical CPU:</strong> Handles data preprocessing, feature selection, and parameter optimization (e.g., via Adam or RMSprop).</span>
+                                <span><strong>Classical CPU:</strong> Handles data preprocessing, feature selection, and parameter optimization (minimizing cost functions).</span>
                             </li>
                             <li className="flex gap-3">
                                 <span className="w-6 h-6 rounded-full bg-nobel-gold text-white flex items-center justify-center text-xs font-serif font-bold flex-shrink-0">2</span>
-                                <span><strong>Quantum QPU:</strong> Executes quantum circuits for complex pattern recognition using superposition and entanglement.</span>
+                                <span><strong>Quantum QPU:</strong> Executes quantum circuits for complex pattern recognition, state preparation, and feature mapping.</span>
                             </li>
                         </ul>
                     </div>
@@ -185,18 +196,22 @@ const App: React.FC = () => {
                         <div className="inline-flex items-center gap-2 px-3 py-1 bg-stone-800 text-nobel-gold text-xs font-bold tracking-widest uppercase rounded-full mb-6 border border-stone-700">
                             <Zap size={14}/> OPTIMIZATION STRATEGIES
                         </div>
-                        <h2 className="font-serif text-4xl md:text-5xl mb-6 text-white">Overcoming Noise</h2>
+                        <h2 className="font-serif text-4xl md:text-5xl mb-6 text-white">Mitigating Noise</h2>
                         <p className="text-lg text-stone-400 mb-6 leading-relaxed">
-                            Quantum noise and hardware constraints create "barren plateaus" where optimization stalls. The research highlights critical strategies to ensure convergence:
+                            Quantum noise creates "barren plateaus" where optimization stalls. The research highlights critical strategies to ensure convergence:
                         </p>
                         <div className="space-y-6">
                             <div>
-                                <h4 className="font-serif text-xl text-nobel-gold mb-2">Error Mitigation</h4>
-                                <p className="text-stone-400 text-sm">Techniques like <strong>Zero-Noise Extrapolation (ZNE)</strong> and Probabilistic Error Cancellation allow us to estimate noise-free results without full error correction.</p>
+                                <h4 className="font-serif text-xl text-nobel-gold mb-2">Error Mitigation (ZNE)</h4>
+                                <p className="text-stone-400 text-sm"><strong>Zero-Noise Extrapolation</strong> estimates noise-free results by deliberately increasing noise and extrapolating to zero, avoiding the need for resource-heavy error correction.</p>
                             </div>
                             <div>
-                                <h4 className="font-serif text-xl text-nobel-gold mb-2">Variational Circuits (VQE/QAOA)</h4>
-                                <p className="text-stone-400 text-sm">Using a classical feedback loop to iteratively tune quantum gate parameters, minimizing a cost function despite environmental noise.</p>
+                                <h4 className="font-serif text-xl text-nobel-gold mb-2">Iterative Feedback Loops</h4>
+                                <p className="text-stone-400 text-sm">Algorithms like QAOA use a classical feedback loop to iteratively tune quantum gate parameters, minimizing a cost function despite environmental noise.</p>
+                            </div>
+                            <div>
+                                <h4 className="font-serif text-xl text-nobel-gold mb-2">Circuit Optimization</h4>
+                                <p className="text-stone-400 text-sm">Minimizing circuit depth and using efficient gate decomposition to reduce error accumulation.</p>
                             </div>
                         </div>
                      </div>
@@ -208,9 +223,9 @@ const App: React.FC = () => {
         <section id="results" className="py-24 bg-[#F9F8F4]">
             <div className="container mx-auto px-6">
                 <div className="max-w-4xl mx-auto text-center mb-12">
-                    <h2 className="font-serif text-4xl md:text-5xl mb-6 text-stone-900">Performance & Scalability</h2>
+                    <h2 className="font-serif text-4xl md:text-5xl mb-6 text-stone-900">Performance & Efficiency</h2>
                     <p className="text-lg text-stone-600 leading-relaxed">
-                        The comparative analysis demonstrates that Hybrid Algorithms offer a promising middle ground—outperforming classical methods in accuracy as data size grows, while offering more stability than pure quantum approaches.
+                        The comparative analysis reveals that Hybrid Algorithms offer superior computational efficiency for large datasets compared to classical methods, while maintaining better stability than pure quantum approaches.
                     </p>
                 </div>
                 <div className="max-w-5xl mx-auto">
@@ -225,22 +240,37 @@ const App: React.FC = () => {
                 <div className="md:col-span-5 relative">
                     <div className="aspect-square bg-[#F5F4F0] rounded-xl overflow-hidden relative border border-stone-200 shadow-inner">
                         <QuantumComputerScene />
-                        <div className="absolute bottom-4 left-0 right-0 text-center text-xs text-stone-400 font-serif italic">Representation of Quantum Hardware Integration</div>
+                        <div className="absolute bottom-4 left-0 right-0 text-center text-xs text-stone-400 font-serif italic">Visualization of Hybrid Architecture</div>
                     </div>
                 </div>
                 <div className="md:col-span-7 flex flex-col justify-center">
-                    <div className="inline-block mb-3 text-xs font-bold tracking-widest text-stone-500 uppercase">FUTURE DIRECTIONS</div>
-                    <h2 className="font-serif text-4xl mb-6 text-stone-900">Revolutionizing Industry</h2>
+                    <div className="inline-block mb-3 text-xs font-bold tracking-widest text-stone-500 uppercase">APPLICATIONS & FUTURE</div>
+                    <h2 className="font-serif text-4xl mb-6 text-stone-900">Real-World Impact</h2>
                     <p className="text-lg text-stone-600 mb-6 leading-relaxed">
-                        Hybrid algorithms are poised to transform fields requiring complex optimization, such as <strong>Finance</strong> (portfolio optimization), <strong>Drug Discovery</strong> (molecular simulation), and <strong>Logistics</strong>.
+                        Hybrid algorithms are revolutionizing fields requiring complex optimization and high-dimensional analysis:
                     </p>
-                    <p className="text-lg text-stone-600 mb-8 leading-relaxed">
-                        Future research must focus on automated algorithm design, advanced error mitigation, and dynamic resource management to fully realize this potential.
-                    </p>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                        <div className="p-4 bg-stone-50 rounded-lg border border-stone-100">
+                            <h4 className="font-bold text-stone-800 mb-1">Cryptography</h4>
+                            <p className="text-sm text-stone-500">Developing quantum-resistant algorithms to secure data against future threats.</p>
+                        </div>
+                        <div className="p-4 bg-stone-50 rounded-lg border border-stone-100">
+                            <h4 className="font-bold text-stone-800 mb-1">Robotics</h4>
+                            <p className="text-sm text-stone-500">Improving decision-making and path planning in autonomous systems.</p>
+                        </div>
+                        <div className="p-4 bg-stone-50 rounded-lg border border-stone-100">
+                            <h4 className="font-bold text-stone-800 mb-1">Finance</h4>
+                            <p className="text-sm text-stone-500">Portfolio optimization and risk assessment with high-dimensional data.</p>
+                        </div>
+                         <div className="p-4 bg-stone-50 rounded-lg border border-stone-100">
+                            <h4 className="font-bold text-stone-800 mb-1">Drug Discovery</h4>
+                            <p className="text-sm text-stone-500">Molecular simulation and generative chemistry.</p>
+                        </div>
+                    </div>
                     
                     <div className="p-6 bg-[#F9F8F4] border border-stone-200 rounded-lg border-l-4 border-l-nobel-gold">
                         <p className="font-serif italic text-xl text-stone-800 mb-4">
-                            "By combining the quantum ability to handle high-dimensional data... with the robustness of classical computing, these hybrid systems have the potential to revolutionize fields like optimization and data analysis."
+                            "By integrating the interpretability and efficiency of traditional algorithms with the adaptability of machine learning models... hybrid algorithms can address complex problems that would be challenging to solve using either approach alone."
                         </p>
                         <span className="text-sm font-bold text-stone-500 tracking-wider uppercase">— Manthan Jindal, IJFMR (2024)</span>
                     </div>
@@ -275,7 +305,7 @@ const App: React.FC = () => {
                 <p className="text-sm">Based on "How Can Hybrid Algorithms Combining Quantum Machine Learning and Classical Machine Learning be Optimised..."</p>
             </div>
             <div className="flex gap-6 text-xs font-bold tracking-widest uppercase">
-                <a href="#" className="hover:text-white transition-colors">IJFMR</a>
+                <a href="https://doi.org/10.36948/ijfmr.2024.v06i06.33629" className="hover:text-white transition-colors">IJFMR</a>
                 <a href="#" className="hover:text-white transition-colors">Volume 6, Issue 6</a>
             </div>
         </div>

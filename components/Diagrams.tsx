@@ -6,7 +6,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { BarChart2, Cpu, Zap, Activity, RefreshCw, Database, Server } from 'lucide-react';
+import { Cpu, Zap, Activity, RefreshCw, Server } from 'lucide-react';
 
 // --- HYBRID WORKFLOW DIAGRAM ---
 export const HybridWorkflowDiagram: React.FC = () => {
@@ -139,53 +139,69 @@ export const OptimizationLoopDiagram: React.FC = () => {
 
 // --- PERFORMANCE CHART ---
 export const PerformanceMetricDiagram: React.FC = () => {
-    const [metric, setMetric] = useState<'accuracy' | 'stability'>('accuracy');
+    const [metric, setMetric] = useState<'accuracy' | 'stability' | 'efficiency'>('accuracy');
     
-    // Abstracted data representing the paper's graphs
-    // Accuracy: Classical drops, Quantum stable, Hybrid rises
-    // Stability: Classical high, Quantum drops steep, Hybrid middle ground
+    // Data based on the research paper descriptions (Pages 22-24)
     const dataPoints = {
         accuracy: {
-            classical: [90, 75, 60],
-            quantum: [65, 68, 70],
-            hybrid: [80, 88, 95]
+            classical: [90, 75, 55], // Classical decreases with data size
+            quantum: [65, 68, 72], // Quantum stable but limited
+            hybrid: [80, 88, 96]  // Hybrid increases with data size
         },
         stability: {
-            classical: [95, 92, 90],
-            quantum: [60, 50, 40],
-            hybrid: [75, 70, 60]
+            classical: [95, 92, 90], // High stability
+            quantum: [60, 50, 40], // Steep decline
+            hybrid: [75, 70, 60]  // Middle ground, declines less than quantum
+        },
+        efficiency: {
+             // Represents Efficiency (Higher is better) or Inverse Time
+             classical: [80, 40, 10], // Efficiency drops steep (Time increases)
+             quantum: [30, 40, 50],  // Improves with size due to parallelism
+             hybrid: [60, 70, 85]   // Best overall efficiency for large data
         }
     };
 
     const labels = ["Small Data", "Medium Data", "Large Data"];
     const currentData = dataPoints[metric];
 
+    const getDescription = () => {
+        switch(metric) {
+            case 'accuracy': return "Hybrid algorithms consistently improve accuracy as data complexity increases, while classical methods struggle.";
+            case 'stability': return "Classical systems are most stable (90%). Hybrids offer a middle ground (60-75%) compared to unstable pure quantum systems.";
+            case 'efficiency': return "Hybrid algorithms show superior computational efficiency for large datasets, balancing quantum parallelism with classical control.";
+        }
+    }
+
     return (
         <div className="flex flex-col md:flex-row gap-8 items-center p-8 bg-white text-stone-800 rounded-xl my-8 border border-stone-200 shadow-lg">
             <div className="flex-1 min-w-[240px]">
-                <h3 className="font-serif text-xl mb-2 text-stone-900">Performance Comparison</h3>
-                <p className="text-stone-500 text-sm mb-4 leading-relaxed">
-                    {metric === 'accuracy' 
-                        ? "Hybrid algorithms consistently improve accuracy as data complexity increases, unlike classical methods which struggle with scaling." 
-                        : "While classical systems are most stable, hybrid algorithms offer a compromise, maintaining better stability than pure quantum systems."}
+                <h3 className="font-serif text-xl mb-2 text-stone-900">Performance Metrics</h3>
+                <p className="text-stone-500 text-sm mb-6 leading-relaxed min-h-[60px]">
+                    {getDescription()}
                 </p>
-                <div className="flex gap-2 mt-6 bg-stone-100 p-1 rounded-lg inline-flex">
+                <div className="flex flex-wrap gap-2 mt-2 bg-stone-100 p-1 rounded-lg">
                     <button 
                         onClick={() => setMetric('accuracy')} 
-                        className={`px-4 py-2 rounded-md text-sm font-medium transition-all duration-200 ${metric === 'accuracy' ? 'bg-white shadow-sm text-stone-900' : 'text-stone-500 hover:text-stone-700'}`}
+                        className={`px-4 py-2 rounded-md text-xs font-bold uppercase tracking-wider transition-all duration-200 flex-1 ${metric === 'accuracy' ? 'bg-white shadow-sm text-stone-900' : 'text-stone-500 hover:text-stone-700'}`}
                     >
                         Accuracy
                     </button>
                     <button 
                         onClick={() => setMetric('stability')} 
-                        className={`px-4 py-2 rounded-md text-sm font-medium transition-all duration-200 ${metric === 'stability' ? 'bg-white shadow-sm text-stone-900' : 'text-stone-500 hover:text-stone-700'}`}
+                        className={`px-4 py-2 rounded-md text-xs font-bold uppercase tracking-wider transition-all duration-200 flex-1 ${metric === 'stability' ? 'bg-white shadow-sm text-stone-900' : 'text-stone-500 hover:text-stone-700'}`}
                     >
                         Stability
+                    </button>
+                    <button 
+                        onClick={() => setMetric('efficiency')} 
+                        className={`px-4 py-2 rounded-md text-xs font-bold uppercase tracking-wider transition-all duration-200 flex-1 ${metric === 'efficiency' ? 'bg-white shadow-sm text-stone-900' : 'text-stone-500 hover:text-stone-700'}`}
+                    >
+                        Efficiency
                     </button>
                 </div>
             </div>
             
-            <div className="relative w-80 h-64 bg-[#F9F8F4] rounded-xl border border-stone-100 p-6 flex justify-between items-end gap-4">
+            <div className="relative w-full max-w-sm h-64 bg-[#F9F8F4] rounded-xl border border-stone-100 p-6 flex justify-between items-end gap-4">
                 {/* Chart Bars Grouped */}
                 {labels.map((label, idx) => (
                     <div key={idx} className="flex flex-col items-center justify-end h-full gap-1 flex-1">
@@ -212,7 +228,7 @@ export const PerformanceMetricDiagram: React.FC = () => {
                                 transition={{ type: "spring", stiffness: 60, delay: 0.2 }}
                             />
                         </div>
-                        <span className="text-[10px] font-bold text-stone-400 uppercase tracking-tighter">{label.split(" ")[0]}</span>
+                        <span className="text-[10px] font-bold text-stone-400 uppercase tracking-tighter text-center leading-tight">{label.replace(" ", "\n")}</span>
                     </div>
                 ))}
             </div>
